@@ -439286,7 +439286,7 @@ function kA1({ model: A }) {
                 null,
                 R9.createElement(M, { color: 'claude' }, '✻'),
                 ' Welcome to ',
-                R9.createElement(M, { bold: !0 }, 'Claude Code'),
+                R9.createElement(M, { bold: !0 }, 'Zebras Code'),
                 '!'
             ),
             process.env.IS_DEMO
