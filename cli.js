@@ -426815,7 +426815,7 @@ function Hb1(A) {
         let Z = A[Q];
         if (Z?.type === 'assistant') {
             let G = eWB(Z);
-            if (G) return zb1(G) > 200000;
+            if (G) return zb1(G) > 130000;  // rgo
             return !1;
         }
     }
@@ -427308,7 +427308,7 @@ function $25(A) {
 function w25(A, B) {
     let Q = fq(A),
         Z = UJB[Q];
-    if (Z === qb1 && $25(B) > 200000)
+    if (Z === qb1 && $25(B) > 130000)  // rgo
         return {
             inputTokens: 6,
             outputTokens: 22.5,
@@ -432666,7 +432666,7 @@ function PXB(A) {
 var nb1 = 20000;
 function Lb(A) {
     if (A.includes('[1m]')) return 1e6;
-    return 200000;
+    return 130000; // rgo
 }
 function SXB(A) {
     let B = {
