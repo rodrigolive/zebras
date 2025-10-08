@@ -368493,6 +368493,9 @@ function $7A() {
 function w7A() {
     return kh(Object.values(W2.modelUsage), 'outputTokens');
 }
+function s7X() {
+    return $7A() + w7A();
+}
 function q7A() {
     return kh(Object.values(W2.modelUsage), 'cacheReadInputTokens');
 }
@@ -417917,14 +417920,10 @@ function ep6() {
     return Q;
 }
 function G$0() {
-    let A =
-            Y8B(xC()) +
-            (L7A()
-                ? ' (costs may be inaccurate due to usage of unknown models)'
-                : ''),
+    let A = s7X(),
         B = ep6();
     return (
-        n1.dim(`Total cost:            ${A}
+        n1.dim(`Total tokens:         ${QG(A)}
 Total duration (API):  ${Iu(sN())}
 Total duration (wall): ${Iu(i91())}
 Total code changes:    ${_n()} ${_n() === 1 ? 'line' : 'lines'} added, ${xn()} ${xn() === 1 ? 'line' : 'lines'} removed
