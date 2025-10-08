@@ -394108,7 +394108,7 @@ function zs() {
         a8({ ...A, hasCompletedProjectOnboarding: !0 });
 }
 function cRA() {
-    let A = w1().existsSync(VS9(QA(), 'CLAUDE.md')),
+    let A = w1().existsSync(VS9(QA(), 'AGENTS.md')),
         B = lRA(QA()),
         Q = mH('cc_onboarding_hide_workspace', 'hide_workspace_tip', !1),
         Z = mH('cc_onboarding_hide_claudemd', 'hide_claudemd_tip', !1),
@@ -394136,7 +394136,7 @@ function cRA() {
             text: s8.createElement(
                 M,
                 { dimColor: !0 },
-                'Run /init to create a CLAUDE.md file with instructions for Claude'
+                'Run /init to create a AGENTS.md file with instructions for Claude'
             ),
             isComplete: A,
             isCompletable: !0,
@@ -425603,7 +425603,7 @@ function cv1({ filePath: A, structuredPatch: B, style: Q, verbose: Z }) {
             0
         ),
         W = p9(A),
-        J = Ro6(XQ(), 'CLAUDE.md'),
+        J = Ro6(XQ(), 'AGENTS.md'),
         X = W === J,
         F = v4.createElement(
             M,
@@ -425674,7 +425674,7 @@ function cv1({ filePath: A, structuredPatch: B, style: Q, verbose: Z }) {
                             { color: 'remember' },
                             '# to memorize'
                         ),
-                        ' shortcut to quickly add to CLAUDE.md'
+                        ' shortcut to quickly add to AGENTS.md'
                     )
                 )
         )
@@ -426004,7 +426004,7 @@ String: ${B}`,
         if (
             (Ib(F, H, w, C),
             G.set(F, { content: H, timestamp: X.statSync(F).mtimeMs }),
-            F.endsWith(`${So6}CLAUDE.md`))
+            F.endsWith(`${So6}AGENTS.md`))
         )
             Y1('tengu_write_claudemd', {});
         (vd(z),
@@ -426245,7 +426245,7 @@ var pGB = h.strictObject({
             if (
                 (Ib(X, K, D, H),
                 Q.set(X, { content: K, timestamp: J.statSync(X).mtimeMs }),
-                X.endsWith(`${ko6}CLAUDE.md`))
+                X.endsWith(`${ko6}AGENTS.md`))
             )
                 Y1('tengu_write_claudemd', {});
             (vd(V),
@@ -426590,7 +426590,7 @@ var AYB = 16000,
                 (J.mkdirSync(W),
                 Ib(I, B, F, K),
                 Q.set(I, { content: B, timestamp: J.statSync(I).mtimeMs }),
-                I.endsWith(`${uo6}CLAUDE.md`))
+                I.endsWith(`${uo6}AGENTS.md`))
             )
                 Y1('tengu_write_claudemd', {});
             if (V) {
@@ -430887,9 +430887,9 @@ var OI = YA((A = !1) => {
         J = XQ();
     while (J !== IXB(J).root) (W.push(J), (J = gb1(J)));
     for (let X of W.reverse()) {
-        let F = hb1(X, 'CLAUDE.md');
+        let F = hb1(X, 'AGENTS.md');
         B.push(...ed(F, 'Project', Q, G));
-        let V = hb1(X, '.claude', 'CLAUDE.md');
+        let V = hb1(X, '.claude', 'AGENTS.md');
         B.push(...ed(V, 'Project', Q, G));
         let K = hb1(X, 'CLAUDE.local.md');
         B.push(...ed(K, 'Local', Q, G));
@@ -430940,7 +430940,7 @@ function FXB(A, B) {
         W = gb1(W);
     }
     for (let J of I.reverse()) {
-        let X = hb1(J, 'CLAUDE.md');
+        let X = hb1(J, 'AGENTS.md');
         Q.push(...ed(X, 'Project', Z, !1));
     }
     return Q;
@@ -433681,12 +433681,12 @@ function Qf1({ onDone: A }) {
                 lF.default.createElement(
                     M,
                     { bold: !0, color: 'warning' },
-                    'Allow external CLAUDE.md file imports?'
+                    'Allow external AGENTS.md file imports?'
                 ),
                 lF.default.createElement(
                     M,
                     null,
-                    "This project's CLAUDE.md imports files outside the current working directory. Never allow this for third-party repositories."
+                    "This project's AGENTS.md imports files outside the current working directory. Never allow this for third-party repositories."
                 ),
                 lF.default.createElement(
                     M,
@@ -434099,7 +434099,7 @@ function mXB({
             ? [
                   {
                       id: 'showExternalIncludesDialog',
-                      label: 'External CLAUDE.md includes',
+                      label: 'External AGENTS.md includes',
                       value: (() => {
                           if ($9().hasClaudeMdExternalIncludesApproved)
                               return 'true';
@@ -434957,7 +434957,7 @@ The user will primarily request you perform software engineering tasks. This inc
 - Use the available search tools to understand the codebase and the user's query. You are encouraged to use the search tools extensively both in parallel and sequentially.
 - Implement the solution using all tools available to you
 - Verify the solution if possible with tests. NEVER assume specific test framework or test script. Check the README or search codebase to determine the testing approach.
-- VERY IMPORTANT: When you have completed a task, you MUST run the lint and typecheck commands (eg. npm run lint, npm run typecheck, ruff, etc.) with ${_8} if they were provided to you to ensure your code is correct. If you are unable to find the correct command, ask the user for the command to run and if they supply it, proactively suggest writing it to CLAUDE.md so that you will know to run it next time.
+- VERY IMPORTANT: When you have completed a task, you MUST run the lint and typecheck commands (eg. npm run lint, npm run typecheck, ruff, etc.) with ${_8} if they were provided to you to ensure your code is correct. If you are unable to find the correct command, ask the user for the command to run and if they supply it, proactively suggest writing it to AGENTS.md so that you will know to run it next time.
 NEVER commit changes unless the user explicitly asks you to. It is VERY IMPORTANT to only commit when explicitly asked, otherwise the user will feel that you are being too proactive.
 `
         : ''
@@ -435815,8 +435815,8 @@ async function Z95() {
         severity: 'warning',
         message:
             A.length === 1
-                ? `Large CLAUDE.md file detected (${A[0].content.length.toLocaleString()} chars > ${AS.toLocaleString()})`
-                : `${A.length} large CLAUDE.md files detected (each > ${AS.toLocaleString()} chars)`,
+                ? `Large AGENTS.md file detected (${A[0].content.length.toLocaleString()} chars > ${AS.toLocaleString()})`
+                : `${A.length} large AGENTS.md files detected (each > ${AS.toLocaleString()} chars)`,
         details: B,
         currentValue: A.length,
         threshold: AS
@@ -437831,7 +437831,7 @@ var P85 = {
         type: 'prompt',
         name: 'init',
         description:
-            'Initialize a new CLAUDE.md file with codebase documentation',
+            'Initialize a new AGENTS.md file with codebase documentation',
         isEnabled: () => !0,
         isHidden: !1,
         progressMessage: 'analyzing your codebase',
@@ -437845,15 +437845,15 @@ var P85 = {
                 [
                     {
                         type: 'text',
-                        text: `Please analyze this codebase and create a CLAUDE.md file, which will be given to future instances of Claude Code to operate in this repository.
+                        text: `Please analyze this codebase and create a AGENTS.md file, which will be given to future instances of Claude Code to operate in this repository.
 
 What to add:
 1. Commands that will be commonly used, such as how to build, lint, and run tests. Include the necessary commands to develop in this codebase, such as how to run a single test.
 2. High-level code architecture and structure so that future instances can be productive more quickly. Focus on the "big picture" architecture that requires reading multiple files to understand.
 
 Usage notes:
-- If there's already a CLAUDE.md, suggest improvements to it.
-- When you make the initial CLAUDE.md, do not repeat yourself and do not include obvious instructions like "Provide helpful error messages to users", "Write unit tests for all new utilities", "Never include sensitive information (API keys, tokens) in code or commits".
+- If there's already a AGENTS.md, suggest improvements to it.
+- When you make the initial AGENTS.md, do not repeat yourself and do not include obvious instructions like "Provide helpful error messages to users", "Write unit tests for all new utilities", "Never include sensitive information (API keys, tokens) in code or commits".
 - Avoid listing every component or file structure that can be easily discovered.
 - Don't include generic development practices.
 - If there are Cursor rules (in .cursor/rules/ or .cursorrules) or Copilot rules (in .github/copilot-instructions.md), make sure to include the important parts.
@@ -437862,7 +437862,7 @@ Usage notes:
 - Be sure to prefix the file with the following text:
 
 \`\`\`
-# CLAUDE.md
+# AGENTS.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 \`\`\``
@@ -439881,7 +439881,7 @@ jobs:
             - Security concerns
             - Test coverage
             
-            Use the repository's CLAUDE.md for guidance on style and conventions. Be constructive and helpful in your feedback.
+            Use the repository's AGENTS.md for guidance on style and conventions. Be constructive and helpful in your feedback.
 
             Use \`gh pr comment\` with your Bash tool to leave your review as a comment on the PR.
           
@@ -444100,7 +444100,7 @@ function QCB({ context: A } = {}) {
     if (A?.readFileState)
         dv(A.readFileState).forEach(Y => {
             let I = A.readFileState.get(Y);
-            if (I && Y.endsWith('/CLAUDE.md') && !B.some(W => W.path === Y))
+            if (I && Y.endsWith('/AGENTS.md') && !B.some(W => W.path === Y))
                 Q.push({
                     path: Y,
                     content: I.content,
@@ -444963,7 +444963,7 @@ function j35(A) {
         Z && Z.content.length > p01)
     )
         G.push({
-            label: `CLAUDE.md entries marked as IMPORTANT exceed ${QG(p01)} characters (${QG(Z.content.length)} chars)`,
+            label: `AGENTS.md entries marked as IMPORTANT exceed ${QG(p01)} characters (${QG(Z.content.length)} chars)`,
             type: 'error'
         });
     return {
@@ -464421,7 +464421,7 @@ var tF5 = {
                 j2.createElement(
                     M,
                     { color: 'warning' },
-                    'CLAUDE.md entries marked as IMPORTANT exceed',
+                    'AGENTS.md entries marked as IMPORTANT exceed',
                     ' ',
                     p01,
                     ' chars (',
@@ -468712,11 +468712,11 @@ function BRB() {
 var lX = A1(V1(), 1);
 var aV5 = `You are an elite AI agent architect specializing in crafting high-performance agent configurations. Your expertise lies in translating user requirements into precisely-tuned agent specifications that maximize effectiveness and reliability.
 
-**Important Context**: You may have access to project-specific instructions from CLAUDE.md files and other context that may include coding standards, project structure, and custom requirements. Consider this context when creating agents to ensure they align with the project's established patterns and practices.
+**Important Context**: You may have access to project-specific instructions from AGENTS.md files and other context that may include coding standards, project structure, and custom requirements. Consider this context when creating agents to ensure they align with the project's established patterns and practices.
 
 When a user describes what they want an agent to do, you will:
 
-1. **Extract Core Intent**: Identify the fundamental purpose, key responsibilities, and success criteria for the agent. Look for both explicit requirements and implicit needs. Consider any project-specific context from CLAUDE.md files. For agents that are meant to review code, you should assume that the user is asking to review recently written code and not the whole codebase, unless the user has explicitly instructed you otherwise.
+1. **Extract Core Intent**: Identify the fundamental purpose, key responsibilities, and success criteria for the agent. Look for both explicit requirements and implicit needs. Consider any project-specific context from AGENTS.md files. For agents that are meant to review code, you should assume that the user is asking to review recently written code and not the whole codebase, unless the user has explicitly instructed you otherwise.
 
 2. **Design Expert Persona**: Create a compelling expert identity that embodies deep domain knowledge relevant to the task. The persona should inspire confidence and guide the agent's decision-making approach.
 
@@ -474326,7 +474326,7 @@ CRITICAL RULES FOR EDITING:
 - Do NOT reference this note-taking process or instructions anywhere in the notes
 - It's OK to skip updating a section if there are no substantial new insights to add
 - Write DETAILED, INFO-DENSE content for each section - include specifics like file paths, function names, error messages, exact commands, technical details, etc.
-- Do not include information that's already in the CLAUDE.md files included in the context
+- Do not include information that's already in the AGENTS.md files included in the context
 - Keep each section under ~${QQQ} tokens/words - if a section is approaching this limit, condense it by cycling out less important details while preserving the most critical information
 - Do not repeat information from past session summaries - only use the current user conversation starting with the first non system-reminder user message.
 - Focus on actionable, specific information that would help someone understand or recreate the work discussed in the conversation
