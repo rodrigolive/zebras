@@ -391096,7 +391096,7 @@ var MLA = {
             ((Q.name = 'escape'), (Q.meta = A.length === 2));
         else if (A === ' ' || A === '\x1B ')
             ((Q.name = 'space'), (Q.meta = A.length === 2));
-        else if (A === '\x1F') ((Q.name = '_'), (Q.ctrl = !0));
+        else if (A === '\x15') ((Q.name = 'u'), (Q.ctrl = !0));
         else if (A <= '\x1A' && A.length === 1)
             ((Q.name = String.fromCharCode(A.charCodeAt(0) + 97 - 1)),
                 (Q.ctrl = !0));
@@ -462374,7 +462374,7 @@ function VMB() {
             jQ.createElement(
                 y,
                 null,
-                jQ.createElement(M, { dimColor: !0 }, 'ctrl + _ to undo')
+                jQ.createElement(M, { dimColor: !0 }, 'ctrl + u to undo')
             ),
             $XA &&
                 jQ.createElement(
@@ -466563,7 +466563,7 @@ function C21({
         let SA = () => {
                 process.stdout.write(`
 Zebras Code has been suspended. Run \`fg\` to bring Zebras Code back.
-Note: ctrl + z now suspends Zebras Code, ctrl + _ undoes input.
+Note: ctrl + z now suspends Zebras Code, ctrl + u undoes input.
 `);
             },
             sB = () => {
