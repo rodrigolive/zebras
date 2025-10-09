@@ -466212,12 +466212,7 @@ function C21({
         if (!SA) return;
         (E4(SA.text), AB('prompt'));
     }, [m8, E4, AB, i4]);
-    (hMB(l2, pA, N0 || y1, f4, j, r1?.signal, z2, aB, JA?.isLocalJSXCommand),
-        u2.useEffect(() => {
-            if (xC() >= 5 && !L2 && !NQ) {
-                if ((Y1('tengu_cost_threshold_reached', {}), Ex1())) o2(!0);
-            }
-        }, [xA, L2, NQ]));
+    hMB(l2, pA, N0 || y1, f4, j, r1?.signal, z2, aB, JA?.isLocalJSXCommand);
     let $Q = u2.useCallback(async SA => {
             return new Promise(sB => {
                 cA(Z4 => [
@@ -466712,6 +466707,19 @@ Note: ctrl + z now suspends Zebras Code, ctrl + u undoes input.
                     toolUseContext: M5(xA, xA, r1 ?? C4(), [], void 0, b),
                     verbose: E
                 }),
+            // !JA &&
+                //     yA.length === 0 &&
+                //     !N0 &&
+                //     !F4[0] &&
+                //     K8 &&
+                //     H9.createElement(XNB, {
+                //         onDone: () => {
+                //             (o2(!1), K4(!0));
+                //             let SA = z0();
+                //             (RA({ ...SA, hasAcknowledgedCostThreshold: !0 }),
+                //                 Y1('tengu_cost_threshold_acknowledged', {}));
+                //         }
+                //     }),
             !JA &&
                 yA.length === 0 &&
                 !N0 &&
@@ -466724,18 +466732,6 @@ Note: ctrl + z now suspends Zebras Code, ctrl + u undoes input.
                         (RA({ ...SA, hasAcknowledgedCostThreshold: !0 }),
                             Y1('tengu_cost_threshold_acknowledged', {}));
                     }
-                }),
-            !JA &&
-                yA.length === 0 &&
-                !N0 &&
-                !F4[0] &&
-                !K8 &&
-                !AY &&
-                !O5 &&
-                zA &&
-                H9.createElement(QZB, {
-                    onDone: () => AA(!1),
-                    installationStatus: D0
                 }),
             AY,
             yA.length === 0 &&
