@@ -437016,8 +437016,8 @@ import { join as RKB } from 'path';
 var if1;
 function nf1({ onSelect: A, onCancel: B, title: Q, renderDetails: Z }) {
     let G = OI(),
-        Y = RKB(gB(), 'CLAUDE.md'),
-        I = RKB(XQ(), 'CLAUDE.md'),
+        Y = RKB(gB(), 'AGENTS.md'),
+        I = RKB(XQ(), 'AGENTS.md'),
         W = G.some(w => w.path === Y),
         J = G.some(w => w.path === I),
         X = [
@@ -437044,9 +437044,9 @@ function nf1({ onSelect: A, onCancel: B, title: Q, renderDetails: Z }) {
             let k,
                 b = OKB(XQ());
             if (w.type === 'User' && !w.isNested)
-                k = 'Saved in ~/.claude/CLAUDE.md';
+                k = 'Saved in ~/.claude/AGENTS.md';
             else if (w.type === 'Project' && !w.isNested && w.path === I)
-                k = `${b ? 'Checked in at' : 'Saved in'} ./CLAUDE.md`;
+                k = `${b ? 'Checked in at' : 'Saved in'} ./AGENTS.md`;
             else if ((w.type, w.parent)) k = '@-imported';
             else if (w.isNested) k = 'dynamically loaded';
             else k = '';
@@ -468715,7 +468715,7 @@ When a user describes what they want an agent to do, you will:
    - Anticipates edge cases and provides guidance for handling them
    - Incorporates any specific requirements or preferences mentioned by the user
    - Defines output format expectations when relevant
-   - Aligns with project-specific coding standards and patterns from CLAUDE.md
+   - Aligns with project-specific coding standards and patterns from AGENTS.md
 
 4. **Optimize for Performance**: Include:
    - Decision-making frameworks appropriate to the domain
@@ -473076,15 +473076,15 @@ function Ac(A) {
     if (A === 'ExperimentalUltraClaudeMd') return Ac('User');
     switch (A) {
         case 'User':
-            return TJ1(gB(), 'CLAUDE.md');
+            return TJ1(gB(), 'AGENTS.md');
         case 'Local':
             return TJ1(B, 'CLAUDE.local.md');
         case 'Project':
-            return TJ1(B, 'CLAUDE.md');
+            return TJ1(B, 'AGENTS.md');
         case 'Managed':
-            return TJ1(gT(), 'CLAUDE.md');
+            return TJ1(gT(), 'AGENTS.md');
         case 'ExperimentalUltraClaudeMd':
-            return TJ1(gB(), 'ULTRACLAUDE.md');
+            return TJ1(gB(), 'ULTRAAGENTS.md');
     }
 }
 import { execSync as Az5 } from 'child_process';
