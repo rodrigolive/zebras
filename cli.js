@@ -427737,7 +427737,7 @@ async function ZI1(A, B, Q) {
                         X.headers?.get?.('retry-after')) ??
                     null,
                 K = j25(J, V);
-            if (J > 3 && Q.showErrors && X instanceof i9) {
+            if (J > 6 && Q.showErrors && X instanceof i9) {
                 console.error(
                     `  ⎿  ${n1.red(`API ${X.name} (${P25(X)}) · Retrying in ${Math.round(K / 1000)} seconds… (attempt ${J}/${Z})${process.env.API_TIMEOUT_MS ? ` · API_TIMEOUT_MS=${process.env.API_TIMEOUT_MS}ms, try increasing it` : ''}`)}`
                 );
