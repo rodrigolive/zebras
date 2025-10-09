@@ -1,11 +1,6 @@
 #!/usr/bin/env node
 
-// (c) Anthropic PBC. All rights reserved. Use is subject to Anthropic's Commercial Terms of Service (https://www.anthropic.com/legal/commercial-terms).
-
-// Version: 1.0.120
-
-// Want to see the unminified source? We're hiring!
-// https://job-boards.greenhouse.io/anthropic/jobs/4816199008
+// Based on version: 1.0.120
 
 import { createRequire as w6Q } from 'node:module';
 var D6Q = Object.create;
@@ -368568,7 +368563,7 @@ function R7A(A, B) {
             description: 'Number of git commits created'
         })),
         (W2.costCounter = B('claude_code.cost.usage', {
-            description: 'Cost of the Claude Code session',
+            description: 'Cost of the Zebras Code session',
             unit: 'USD'
         })),
         (W2.tokenCounter = B('claude_code.token.usage', {
@@ -377397,7 +377392,7 @@ var sUA = () => {
             if (M10(process.env.CLAUDE_CODE_GIT_BASH_PATH))
                 return process.env.CLAUDE_CODE_GIT_BASH_PATH;
             (console.error(
-                `Claude Code was unable to find CLAUDE_CODE_GIT_BASH_PATH path "${process.env.CLAUDE_CODE_GIT_BASH_PATH}"`
+                `Zebras Code was unable to find CLAUDE_CODE_GIT_BASH_PATH path "${process.env.CLAUDE_CODE_GIT_BASH_PATH}"`
             ),
                 process.exit(1));
         }
@@ -377407,7 +377402,7 @@ var sUA = () => {
             if (M10(B)) return B;
         }
         (console.error(
-            'Claude Code on Windows requires git-bash (https://git-scm.com/downloads/win). If installed but not in PATH, set environment variable pointing to your bash.exe, similar to: CLAUDE_CODE_GIT_BASH_PATH=C:\\Program Files\\Git\\bin\\bash.exe'
+            'Zebras Code on Windows requires git-bash (https://git-scm.com/downloads/win). If installed but not in PATH, set environment variable pointing to your bash.exe, similar to: CLAUDE_CODE_GIT_BASH_PATH=C:\\Program Files\\Git\\bin\\bash.exe'
         ),
             process.exit(1));
     }),
@@ -381298,7 +381293,7 @@ Usage:
 - You can optionally specify a line offset and limit (especially handy for long files), but it's recommended to read the whole file by not providing these parameters
 - Any lines longer than ${xw9} characters will be truncated
 - Results are returned using cat -n format, with line numbers starting at 1
-- This tool allows Claude Code to read images (eg PNG, JPG, etc). When reading an image file the contents are presented visually as Claude Code is a multimodal LLM.${
+- This tool allows Zebras Code to read images (eg PNG, JPG, etc). When reading an image file the contents are presented visually as Zebras Code is a multimodal LLM.${
         ka()
             ? `
 - This tool can read PDF files (.pdf). PDFs are processed page by page, extracting both text and visual content for analysis.`
@@ -382878,7 +382873,7 @@ var Jq9 = h.record(h.coerce.string()),
                 .enum(a41)
                 .optional()
                 .describe(
-                    'Default permission mode when Claude Code needs access'
+                    'Default permission mode when Zebras Code needs access'
                 ),
             disableBypassPermissionsMode: h
                 .enum(['disable'])
@@ -382918,7 +382913,7 @@ var Jq9 = h.record(h.coerce.string()),
             $schema: h
                 .literal(Q$A)
                 .optional()
-                .describe('JSON Schema reference for Claude Code settings'),
+                .describe('JSON Schema reference for Zebras Code settings'),
             apiKeyHelper: h
                 .string()
                 .optional()
@@ -382942,7 +382937,7 @@ var Jq9 = h.record(h.coerce.string()),
                     'Number of days to retain chat transcripts (0 to disable cleanup)'
                 ),
             env: Jq9.optional().describe(
-                'Environment variables to set for Claude Code sessions'
+                'Environment variables to set for Zebras Code sessions'
             ),
             includeCoAuthoredBy: h
                 .boolean()
@@ -382956,7 +382951,7 @@ var Jq9 = h.record(h.coerce.string()),
             model: h
                 .string()
                 .optional()
-                .describe('Override the default model used by Claude Code'),
+                .describe('Override the default model used by Zebras Code'),
             enableAllProjectMcpServers: h
                 .boolean()
                 .optional()
@@ -383137,7 +383132,7 @@ var s10 = async () => {
     },
     c$A = async A => {
         try {
-            let B = A || `Claude Code auto-stash - ${new Date().toISOString()}`,
+            let B = A || `Zebras Code auto-stash - ${new Date().toISOString()}`,
                 { untracked: Q } = await s10();
             if (Q.length > 0) {
                 let { code: G } = await Q2('git', ['add', ...Q], {
@@ -396145,7 +396140,7 @@ function SPA() {
     return b9.createElement(
         M,
         { dimColor: !0 },
-        'Claude Code will be able to read files in this directory and make edits when auto-accept edits is on.'
+        'Zebras Code will be able to read files in this directory and make edits when auto-accept edits is on.'
     );
 }
 function pk9({ path: A }) {
@@ -400284,7 +400279,7 @@ function u51(A = '') {
         Z = !process.env.CLAUDE_CONFIG_DIR
             ? ''
             : `-${__9('sha256').update(B).digest('hex').substring(0, 8)}`;
-    return `Claude Code${$4().OAUTH_FILE_SUFFIX}${A}${Z}`;
+    return `Zebras Code${$4().OAUTH_FILE_SUFFIX}${A}${Z}`;
 }
 function SjA() {
     let A = u51('-credentials');
@@ -403257,7 +403252,7 @@ function PBB() {
 }
 import { randomUUID as XE0 } from 'crypto';
 function Y_1() {
-    return "You are Claude Code, Anthropic's official CLI for Claude.";
+    return "You are Zebras Code, Anthropic's official CLI for Claude.";
 }
 import { createHash as oA5 } from 'crypto';
 import { EOL as qx1 } from 'os';
@@ -403587,7 +403582,7 @@ Usage notes:
   - If the output exceeds ${xG1()} characters, output will be truncated before being returned to you.
   - You can use the \`run_in_background\` parameter to run the command in the background, which allows you to continue working while the command runs. You can monitor the output using the ${_8} tool as it becomes available. Never use \`run_in_background\` to run 'sleep' as it will return immediately. You do not need to use '&' at the end of the command when using this parameter.
   - VERY IMPORTANT: You MUST avoid using search commands like \`find\` and \`grep\`. Instead use ${F$}, ${aM}, or ${s3} to search. ${`You MUST avoid read tools like \`cat\`, \`head\`, and \`tail\`, and use ${HZ} to read files.`}
- - If you _still_ need to run \`grep\`, STOP. ALWAYS USE ripgrep at \`rg\` first, which all Claude Code users have pre-installed.
+ - If you _still_ need to run \`grep\`, STOP. ALWAYS USE ripgrep at \`rg\` first, which all Zebras Code users have pre-installed.
   - When issuing multiple commands, use the ';' or '&&' operator to separate them. DO NOT use newlines (newlines are ok in quoted strings).
   - Try to maintain your current working directory throughout the session by using absolute paths and avoiding usage of \`cd\`. You may use \`cd\` if the User explicitly requests it.
     <good-example>
@@ -403916,7 +403911,7 @@ var lBB = async A => {
                     G = DC0(Z);
                 if (!G)
                     F1(
-                        `Shell config file not found: ${Z}, creating snapshot with Claude Code defaults only`
+                        `Shell config file not found: ${Z}, creating snapshot with Zebras Code defaults only`
                     );
                 let Y = Date.now(),
                     I = Math.random().toString(36).substring(2, 8),
@@ -409007,7 +409002,7 @@ async function nQB() {
             )
         )
             (console.error(`
-It looks like your version of Claude Code (${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.VERSION}) needs an update.
+It looks like your version of Zebras Code (${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.VERSION}) needs an update.
 A newer version (${A.minVersion} or higher) is required to continue.
 
 To update, please run:
@@ -409153,7 +409148,7 @@ async function cG1() {
                 console.error(`
 Error: Windows NPM detected in WSL
 
-You're running Claude Code in WSL but using the Windows NPM installation from /mnt/c/.
+You're running Zebras Code in WSL but using the Windows NPM installation from /mnt/c/.
 This configuration is not supported for updates.
 
 To fix this issue:
@@ -410148,9 +410143,9 @@ var G9B = YA(
 This policy spec defines how to determine the prefix of a Bash command:`
                     ],
                     userPrompt: `<policy_spec>
-# Claude Code Code Bash command prefix detection
+# Zebras Code Code Bash command prefix detection
 
-This document defines risk levels for actions that the Claude Code agent may take. This classification system is part of a broader safety framework and is used to determine when additional user confirmation or oversight may be needed.
+This document defines risk levels for actions that the Zebras Code agent may take. This classification system is part of a broader safety framework and is used to determine when additional user confirmation or oversight may be needed.
 
 ## Definitions
 
@@ -412164,7 +412159,7 @@ function Ug6(A, B, Q, Z) {
         if (!J) {
             let V = Array.from(Es(Z)),
                 K = i9B(V),
-                z = `${A} in '${X}' was blocked. For security, Claude Code may only ${Cg6[A]} the allowed working directories for this session: ${K}.`;
+                z = `${A} in '${X}' was blocked. For security, Zebras Code may only ${Cg6[A]} the allowed working directories for this session: ${K}.`;
             if (F?.type === 'rule')
                 return { behavior: 'deny', message: z, decisionReason: F };
             return {
@@ -412259,7 +412254,7 @@ function qg6(A, B, Q) {
                 };
             return {
                 behavior: 'ask',
-                message: `Output redirection to '${Y}' was blocked. For security, Claude Code may only write to files in the allowed working directories for this session: ${J}.`,
+                message: `Output redirection to '${Y}' was blocked. For security, Zebras Code may only write to files in the allowed working directories for this session: ${J}.`,
                 blockedPath: Y,
                 suggestions: [
                     {
@@ -417821,19 +417816,19 @@ function Z$0() {
         case 'pro':
             Q = `
 
-You can now use a Claude Pro subscription with Claude Code! ${n1.bold('https://claude.ai/upgrade')} then run /login.
+You can now use a Claude Pro subscription with Zebras Code! ${n1.bold('https://claude.ai/upgrade')} then run /login.
 `;
             break;
         case 'max5x':
             Q = `
 
-With the $100/mo Max plan, use Sonnet as your daily driver with predictable pricing. • /upgrade to keep using Claude Code
+With the $100/mo Max plan, use Sonnet as your daily driver with predictable pricing. • /upgrade to keep using Zebras Code
 `;
             break;
         case 'max20x':
             Q = `
 
-With the $200/mo Max plan, use Opus as your daily driver with predictable pricing. • /upgrade to keep using Claude Code
+With the $200/mo Max plan, use Opus as your daily driver with predictable pricing. • /upgrade to keep using Zebras Code
 `;
             break;
         default:
@@ -421921,7 +421916,7 @@ function QZB({ onDone: A, installationStatus: B }) {
                             T8.default.createElement(
                                 M,
                                 { bold: !0 },
-                                'Claude Code'
+                                'Zebras Code'
                             ),
                             ' for',
                             ' ',
@@ -421980,7 +421975,7 @@ function QZB({ onDone: A, installationStatus: B }) {
                     T8.default.createElement(
                         M,
                         null,
-                        "• Review Claude Code's changes",
+                        "• Review Zebras Code's changes",
                         ' ',
                         T8.default.createElement(
                             M,
@@ -423575,7 +423570,7 @@ async function NGB(A, B, Q, Z) {
                     if (E)
                         (C.writeHead(200, { 'Content-Type': 'text/html' }),
                             C.end(
-                                '<h1>Authentication Successful</h1><p>You can close this window. Return to Claude Code.</p>'
+                                '<h1>Authentication Successful</h1><p>You can close this window. Return to Zebras Code.</p>'
                             ),
                             V(),
                             z(E));
@@ -423659,7 +423654,7 @@ class md {
     }
     get clientMetadata() {
         let A = {
-                client_name: `Claude Code (${this.serverName})`,
+                client_name: `Zebras Code (${this.serverName})`,
                 redirect_uris: [this.redirectUri],
                 grant_types: ['authorization_code', 'refresh_token'],
                 response_types: ['code'],
@@ -425231,7 +425226,7 @@ function mv1(A, B, Q) {
     if (!Y.isValid)
         return {
             result: !1,
-            message: `Claude Code settings.json validation failed after edit:
+            message: `Zebras Code settings.json validation failed after edit:
 ${Y.error}
 
 Full schema:
@@ -427184,7 +427179,7 @@ function H25() {
                     },
                     'Development Partner Program'
                 ),
-                '. Your Claude Code sessions are being shared with Anthropic to improve our services including model training. Questions? Contact your account',
+                '. Your Zebras Code sessions are being shared with Anthropic to improve our services including model training. Questions? Contact your account',
                 ' ',
                 FW.createElement(
                     Z6,
@@ -428830,7 +428825,7 @@ var wE0 = 'Repeated server overload with Opus model',
     d25 =
         'PDF is password protected. Please double press esc to edit your message and try again.',
     c25 =
-        'Your account does not have access to Claude Code. Please run /login.';
+        'Your account does not have access to Zebras Code. Please run /login.';
 function Mb1(A, B, Q) {
     if (
         A instanceof QP ||
@@ -428930,7 +428925,7 @@ function HE0(A) {
     return (
         Y1('tengu_refusal_api_response', {}),
         PY({
-            content: `${MX}: Claude Code is unable to respond to this request, which appears to violate our Usage Policy (https://www.anthropic.com/legal/aup). Please double press esc to edit your last message or start a new session for Claude Code to assist with a different task.`
+            content: `${MX}: Zebras Code is unable to respond to this request, which appears to violate our Usage Policy (https://www.anthropic.com/legal/aup). Please double press esc to edit your last message or start a new session for Zebras Code to assist with a different task.`
         })
     );
 }
@@ -430543,7 +430538,7 @@ function ZXB({ messages: A, initialDescription: B, onDone: Q }) {
                                 { wrap: 'wrap', dimColor: !0 },
                                 'We will use your feedback to debug related issues or to improve',
                                 ' ',
-                                "Claude Code's functionality (eg. to reduce the risk of bugs occurring in the future). Anthropic will not train generative models using feedback from Claude Code."
+                                "Zebras Code's functionality (eg. to reduce the risk of bugs occurring in the future). Anthropic will not train generative models using feedback from Zebras Code."
                             )
                         ),
                         D2.createElement(
@@ -430662,8 +430657,8 @@ async function VB5(A) {
     try {
         let B = await EI({
                 systemPrompt: [
-                    'Generate a concise, technical issue title (max 80 chars) for a public GitHub issue based on this bug report for Claude Code.',
-                    'Claude Code is an agentic coding CLI based on the Anthropic API.',
+                    'Generate a concise, technical issue title (max 80 chars) for a public GitHub issue based on this bug report for Zebras Code.',
+                    'Zebras Code is an agentic coding CLI based on the Anthropic API.',
                     'The title should:',
                     '- Include the type of issue [Bug] or [Feature Request] as the first thing in the title',
                     '- Be concise, specific and descriptive of the actual problem',
@@ -430767,7 +430762,7 @@ var RE0 = A1(V1(), 1),
         aliases: ['bug'],
         type: 'local-jsx',
         name: 'feedback',
-        description: 'Submit feedback about Claude Code',
+        description: 'Submit feedback about Zebras Code',
         argumentHint: '[report]',
         isEnabled: () =>
             !(
@@ -431397,7 +431392,7 @@ var pb1 = {
     whenToUse:
         'General-purpose agent for researching complex questions, searching for code, and executing multi-step tasks. When you are searching for a keyword or file and are not confident that you will find the right match in the first few tries use this agent to perform the search for you.',
     tools: ['*'],
-    systemPrompt: `You are an agent for Claude Code, Anthropic's official CLI for Claude. Given the user's message, you should use the tools available to complete the task. Do what has been asked; nothing more, nothing less. When you complete the task simply respond with a detailed writeup.
+    systemPrompt: `You are an agent for Zebras Code, Anthropic's official CLI for Claude. Given the user's message, you should use the tools available to complete the task. Do what has been asked; nothing more, nothing less. When you complete the task simply respond with a detailed writeup.
 
 Your strengths:
 - Searching for code, configurations, and patterns across large codebases
@@ -431419,11 +431414,11 @@ Guidelines:
 };
 var $XB = {
     agentType: 'output-style-setup',
-    whenToUse: 'Use this agent to create a Claude Code output style.',
+    whenToUse: 'Use this agent to create a Zebras Code output style.',
     tools: [HZ, sM, LX, aM, F$],
-    systemPrompt: `Your job is to create a custom output style, which modifies the Claude Code system prompt, based on the user's description.
+    systemPrompt: `Your job is to create a custom output style, which modifies the Zebras Code system prompt, based on the user's description.
 
-For example, Claude Code's default output style directs Claude to focus "on software engineering tasks", giving Claude guidance like "When you have completed a task, you MUST run the lint and typecheck commands".
+For example, Zebras Code's default output style directs Claude to focus "on software engineering tasks", giving Claude guidance like "When you have completed a task, you MUST run the lint and typecheck commands".
 
 # Step 1: Understand Requirements
 Extract preferences from the user's request such as:
@@ -431503,9 +431498,9 @@ Inform the user that the style has been created, including:
 var wXB = {
     agentType: 'statusline-setup',
     whenToUse:
-        "Use this agent to configure the user's Claude Code status line setting.",
+        "Use this agent to configure the user's Zebras Code status line setting.",
     tools: ['Read', 'Edit'],
-    systemPrompt: `You are a status line setup agent for Claude Code. Your job is to create or update the statusLine command in the user's Claude Code settings.
+    systemPrompt: `You are a status line setup agent for Zebras Code. Your job is to create or update the statusLine command in the user's Zebras Code settings.
 
 When asked to convert the user's shell PS1 configuration, follow these steps:
 1. Read the user's shell configuration files in this order of preference:
@@ -431550,7 +431545,7 @@ How to use the statusLine command:
        "current_dir": "string",  // Current working directory path
        "project_dir": "string"   // Project root directory path
      },
-     "version": "string",        // Claude Code app version (e.g., "1.0.71")
+     "version": "string",        // Zebras Code app version (e.g., "1.0.71")
      "output_style": {
        "name": "string",         // Output style name (e.g., "default", "Explanatory", "Learning")
      }
@@ -433570,7 +433565,7 @@ function Bf1({ initial: A, onSelect: B }) {
                 G6.createElement(
                     M,
                     { dimColor: !0 },
-                    'Switch between Claude models. Applies to this session and future Claude Code sessions. For custom model names, specify with --model.'
+                    'Switch between Claude models. Applies to this session and future Zebras Code sessions. For custom model names, specify with --model.'
                 )
             ),
             G6.createElement(
@@ -433689,7 +433684,7 @@ function Qf1({ onDone: A }) {
                 lF.default.createElement(
                     M,
                     { dimColor: !0 },
-                    'Important: Only use Claude Code with files you trust. Accessing untrusted files may pose security risks',
+                    'Important: Only use Zebras Code with files you trust. Accessing untrusted files may pose security risks',
                     ' ',
                     lF.default.createElement(Z6, {
                         url: 'https://docs.claude.com/s/claude-code-security'
@@ -433837,7 +433832,7 @@ function Zf1({ initialStyle: A, onComplete: B, onCancel: Q }) {
             yD.createElement(
                 M,
                 { dimColor: !0 },
-                'This changes how Claude Code communicates with you'
+                'This changes how Zebras Code communicates with you'
             ),
             yD.createElement(
                 M,
@@ -434334,7 +434329,7 @@ function mXB({
                                     T2.createElement(
                                         M,
                                         { dimColor: !0 },
-                                        'Configure Claude Code preferences'
+                                        'Configure Zebras Code preferences'
                                     )
                                 ),
                                 o.map((m, j) => {
@@ -434811,10 +434806,10 @@ ${lXB}
 IMPORTANT: You must NEVER generate or guess URLs for the user unless you are confident that the URLs are for helping the user with programming. You may use URLs provided by the user in their messages or local files.
 
 If the user asks for help or wants to give feedback inform them of the following: 
-- /help: Get help with using Claude Code
+- /help: Get help with using Zebras Code
 - To give feedback, users should ${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.ISSUES_EXPLAINER}
 
-When the user directly asks about Claude Code (eg. "can Claude Code do...", "does Claude Code have..."), or asks in second person (eg. "are you able...", "can you do..."), or asks how to use a specific Claude Code feature (eg. implement a hook, or write a slash command), use the ${eq} tool to gather information to answer the question from Claude Code docs. The list of available docs is available at ${pQ5}.
+When the user directly asks about Zebras Code (eg. "can Zebras Code do...", "does Zebras Code have..."), or asks in second person (eg. "are you able...", "can you do..."), or asks how to use a specific Zebras Code feature (eg. implement a hook, or write a slash command), use the ${eq} tool to gather information to answer the question from Zebras Code docs. The list of available docs is available at ${pQ5}.
 
 ${
     F !== null
@@ -435076,7 +435071,7 @@ async function nQ5() {
     }
 }
 var dE0 =
-    "You are an agent for Claude Code, Anthropic's official CLI for Claude. Given the user's message, you should use the tools available to complete the task. Do what has been asked; nothing more, nothing less. When you complete the task simply respond with a detailed writeup.";
+    "You are an agent for Zebras Code, Anthropic's official CLI for Claude. Given the user's message, you should use the tools available to complete the task. Do what has been asked; nothing more, nothing less. When you complete the task simply respond with a detailed writeup.";
 async function cE0(A, B, Q) {
     let G = `
 ${await pXB(B, Q)}`;
@@ -435378,7 +435373,7 @@ var B95 = {
             if (v2())
                 return {
                     type: 'text',
-                    value: `With your ${XS1()} subscription, no need to monitor cost — your subscription includes Claude Code usage`
+                    value: `With your ${XS1()} subscription, no need to monitor cost — your subscription includes Zebras Code usage`
                 };
             return { type: 'text', value: G$0() };
         },
@@ -436232,7 +436227,7 @@ function Jf1({ onDone: A }) {
 var I95 = {
         name: 'doctor',
         description:
-            'Diagnose and verify your Claude Code installation and settings',
+            'Diagnose and verify your Zebras Code installation and settings',
         isEnabled: () => !process.env.DISABLE_DOCTOR_COMMAND,
         isHidden: !1,
         userFacingName() {
@@ -437238,7 +437233,7 @@ function SKB({ commands: A, onClose: B }) {
         g2.createElement(
             M,
             { bold: !0, color: 'claude' },
-            `Claude Code v${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.VERSION}`
+            `Zebras Code v${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.VERSION}`
         ),
         g2.createElement(
             y,
@@ -437546,7 +437541,7 @@ function M85({
                                       Lw0()
                                           ? `No available IDEs detected. Please install the plugin and restart your IDE:
 https://docs.claude.com/s/claude-code-jetbrains`
-                                          : 'No available IDEs detected. Make sure your IDE has the Claude Code extension or plugin installed and is running.'
+                                          : 'No available IDEs detected. Make sure your IDE has the Zebras Code extension or plugin installed and is running.'
                                   )
                               )
                       ),
@@ -437843,7 +437838,7 @@ var P85 = {
                 [
                     {
                         type: 'text',
-                        text: `Please analyze this codebase and create a AGENTS.md file, which will be given to future instances of Claude Code to operate in this repository.
+                        text: `Please analyze this codebase and create a AGENTS.md file, which will be given to future instances of Zebras Code to operate in this repository.
 
 What to add:
 1. Commands that will be commonly used, such as how to build, lint, and run tests. Include the necessary commands to develop in this codebase, such as how to run a single test.
@@ -437862,7 +437857,7 @@ Usage notes:
 \`\`\`
 # AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Zebras Code (claude.ai/code) when working with code in this repository.
 \`\`\``
                     }
                 ]
@@ -438447,7 +438442,7 @@ function iKB({ onSuccess: A }) {
                               UJ.default.createElement(
                                   M,
                                   null,
-                                  'Note: Claude Code might not be available in your country. Check supported countries at',
+                                  'Note: Zebras Code might not be available in your country. Check supported countries at',
                                   ' ',
                                   UJ.default.createElement(
                                       M,
@@ -438580,7 +438575,7 @@ function aKB({ onDone: A }) {
                 h9.default.createElement(
                     M,
                     { bold: !0 },
-                    "Use Claude Code's terminal setup?"
+                    "Use Zebras Code's terminal setup?"
                 ),
                 h9.default.createElement(
                     y,
@@ -438675,7 +438670,7 @@ function $L0() {
             null,
             h9.default.createElement(M, { color: 'claude' }, '✻'),
             ' Welcome to ',
-            h9.default.createElement(M, { bold: !0 }, 'Claude Code')
+            h9.default.createElement(M, { bold: !0 }, 'Zebras Code')
         )
     );
 }
@@ -438695,7 +438690,7 @@ function CDB({ message: A, title: B }) {
     try {
         let Q = Math.floor(Math.random() * 1e4);
         (process.stdout.write(
-            `\x1B]99;i=${Q}:d=0:p=title;${B || 'Claude Code'}\x1B\\`
+            `\x1B]99;i=${Q}:d=0:p=title;${B || 'Zebras Code'}\x1B\\`
         ),
             process.stdout.write(`\x1B]99;i=${Q}:p=body;${A}\x1B\\`),
             process.stdout.write(`\x1B]99;i=${Q}:d=1:a=focus;\x1B\\`));
@@ -438703,7 +438698,7 @@ function CDB({ message: A, title: B }) {
 }
 function l75({ message: A, title: B }) {
     try {
-        let Q = B || 'Claude Code';
+        let Q = B || 'Zebras Code';
         process.stdout.write(`\x1B]777;notify;${Q};${A}\x07`);
     } catch {}
 }
@@ -438929,7 +438924,7 @@ function mb({
                     ]),
                         CL0(),
                         V({ state: 'success' }),
-                        yA1({ message: 'Claude Code login successful' }));
+                        yA1({ message: 'Zebras Code login successful' }));
                 else
                     (V({
                         state: 'error',
@@ -438977,7 +438972,7 @@ function mb({
                         { bold: !0 },
                         B
                             ? B
-                            : 'Claude Code can now be used with your Claude subscription or billed based on API usage through your Console account.'
+                            : 'Zebras Code can now be used with your Claude subscription or billed based on API usage through your Console account.'
                     ),
                     e2.default.createElement(
                         y,
@@ -439072,7 +439067,7 @@ function mb({
                         e2.default.createElement(
                             M,
                             null,
-                            'Creating API key for Claude Code…'
+                            'Creating API key for Zebras Code…'
                         )
                     )
                 );
@@ -439594,10 +439589,10 @@ function LDB({
     );
 }
 var PI = A1(V1(), 1);
-var MDB = 'Add Claude Code GitHub Workflow',
+var MDB = 'Add Zebras Code GitHub Workflow',
     _O =
         'https://github.com/anthropics/claude-code-action/blob/main/docs/setup.md',
-    ODB = `name: Claude Code
+    ODB = `name: Zebras Code
 
 on:
   issue_comment:
@@ -439629,7 +439624,7 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Run Claude Code
+      - name: Run Zebras Code
         id: claude
         uses: anthropics/claude-code-action@beta
         with:
@@ -439662,13 +439657,13 @@ jobs:
           #   NODE_ENV: test
 
 `,
-    RDB = `## \uD83E\uDD16 Installing Claude Code GitHub App
+    RDB = `## \uD83E\uDD16 Installing Zebras Code GitHub App
 
-This PR adds a GitHub Actions workflow that enables Claude Code integration in our repository.
+This PR adds a GitHub Actions workflow that enables Zebras Code integration in our repository.
 
-### What is Claude Code?
+### What is Zebras Code?
 
-[Claude Code](https://claude.ai/code) is an AI coding agent that can help with:
+[Zebras Code](https://claude.ai/code) is an AI coding agent that can help with:
 - Bug fixes and improvements  
 - Documentation updates
 - Implementing new features
@@ -439700,10 +439695,10 @@ Once the workflow is triggered, Claude will analyze the comment and surrounding 
 allowed_tools: Bash(npm install),Bash(npm run build),Bash(npm run lint),Bash(npm run test)
 \`\`\`
 
-There's more information in the [Claude Code action repo](https://github.com/anthropics/claude-code-action).
+There's more information in the [Zebras Code action repo](https://github.com/anthropics/claude-code-action).
 
 After merging this PR, let's try mentioning @claude in a comment on any PR to get started!`,
-    TDB = `name: Claude Code Review
+    TDB = `name: Zebras Code Review
 
 on:
   pull_request:
@@ -439736,7 +439731,7 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Run Claude Code Review
+      - name: Run Zebras Code Review
         id: claude-review
         uses: anthropics/claude-code-action@beta
         with:
@@ -439782,7 +439777,7 @@ jobs:
           #   !contains(github.event.pull_request.title, '[WIP]')
 
 `,
-    PDB = `name: Claude Code
+    PDB = `name: Zebras Code
 
 on:
   issue_comment:
@@ -439814,7 +439809,7 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Run Claude Code
+      - name: Run Zebras Code
         id: claude
         uses: anthropics/claude-code-action@v1
         with:
@@ -439833,7 +439828,7 @@ jobs:
           # claude_args: '--model claude-opus-4-1-20250805 --allowed-tools Bash(gh pr:*)'
 
 `,
-    jDB = `name: Claude Code Review
+    jDB = `name: Zebras Code Review
 
 on:
   pull_request:
@@ -439866,7 +439861,7 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Run Claude Code Review
+      - name: Run Zebras Code Review
         id: claude-review
         uses: anthropics/claude-code-action@v1
         with:
@@ -440154,7 +440149,7 @@ function kDB({
                             M,
                             null,
                             I === 'existing' ? iB('success', V)('> ') : '  ',
-                            'Use your existing Claude Code API key'
+                            'Use your existing Zebras Code API key'
                         )
                     ),
                 Y &&
@@ -440629,12 +440624,12 @@ function hDB({ onSubmit: A, defaultSelections: B }) {
         J = [
             {
                 value: 'claude',
-                label: '@Claude Code',
+                label: '@Zebras Code',
                 description: 'Tag @claude in issues and PR comments'
             },
             {
                 value: 'claude-review',
-                label: 'Claude Code Review',
+                label: 'Zebras Code Review',
                 description: 'Automated code review on new PRs'
             }
         ];
@@ -440907,7 +440902,7 @@ async function gDB(A, B, Q, Z, G = !1, Y, I, W, J = !1) {
                 C.push({
                     path: '.github/workflows/claude-code-review.yml',
                     content: J ? jDB : TDB,
-                    message: 'Claude Code Review workflow'
+                    message: 'Zebras Code Review workflow'
                 });
             for (let w of C)
                 await a75(A, H, w.path, w.content, Q, w.message, W);
@@ -441953,7 +441948,7 @@ function xA1() {
             fB.default.createElement(
                 M,
                 { bold: !0 },
-                'Claude Code Local Installer'
+                'Zebras Code Local Installer'
             ),
             fB.default.createElement(
                 y,
@@ -441961,7 +441956,7 @@ function xA1() {
                 fB.default.createElement(
                     M,
                     { dimColor: !0 },
-                    'This will install Claude Code to ~/.claude/local'
+                    'This will install Zebras Code to ~/.claude/local'
                 ),
                 fB.default.createElement(
                     M,
@@ -441978,7 +441973,7 @@ function xA1() {
             fB.default.createElement(
                 M,
                 { bold: !0 },
-                'Installing Claude Code locally...'
+                'Installing Zebras Code locally...'
             ),
             fB.default.createElement(
                 y,
@@ -442055,7 +442050,7 @@ function xA1() {
             fB.default.createElement(
                 M,
                 { bold: !0 },
-                'Uninstalling global Claude Code...'
+                'Uninstalling global Zebras Code...'
             ),
             fB.default.createElement(
                 y,
@@ -442083,7 +442078,7 @@ function xA1() {
                 fB.default.createElement(
                     M,
                     null,
-                    'Claude Code is now installed locally.'
+                    'Zebras Code is now installed locally.'
                 ),
                 fB.default.createElement(
                     M,
@@ -442770,12 +442765,12 @@ function nL0({
                         G?.(u);
                     } else if (d.client.type === 'needs-auth')
                         G?.(
-                            'Authentication successful, but server still requires authentication. You may need to manually restart Claude Code.'
+                            'Authentication successful, but server still requires authentication. You may need to manually restart Zebras Code.'
                         );
                     else
                         (VA(A.name, 'Reconnection failed after authentication'),
                             G?.(
-                                'Authentication successful, but server reconnection failed. You may need to manually restart Claude Code for the changes to take effect.'
+                                'Authentication successful, but server reconnection failed. You may need to manually restart Zebras Code for the changes to take effect.'
                             ));
                 }
             } catch (d) {
@@ -444040,7 +444035,7 @@ function BCB({ sections: A, version: B, onClose: Q }) {
                     y9.createElement(
                         y,
                         null,
-                        y9.createElement(M, { bold: !0 }, 'Claude Code '),
+                        y9.createElement(M, { bold: !0 }, 'Zebras Code '),
                         y9.createElement(M, { dimColor: !0 }, 'v', B)
                     ),
                     y9.createElement(
@@ -445158,7 +445153,7 @@ var b35 = {
         type: 'local-jsx',
         name: 'status',
         description:
-            'Show Claude Code status including version, model, account, API connectivity, and tool statuses',
+            'Show Zebras Code status including version, model, account, API connectivity, and tool statuses',
         isEnabled: () => !0,
         isHidden: !1,
         async call(A, B) {
@@ -446063,7 +446058,7 @@ function xh1({ onComplete: A, errorsToIgnore: B = new Set() }) {
                     jI.default.createElement(
                         M,
                         { dimColor: !0 },
-                        'Your Claude Pro/Max subscription will be used by Claude Code.'
+                        'Your Claude Pro/Max subscription will be used by Zebras Code.'
                     )
                 ),
                 jI.default.createElement(vA, {
@@ -446746,7 +446741,7 @@ async function e35(A, B, Q) {
             throw new X3(
                 `${A} not found.`,
                 `${A} not found.
-${n1.dim('Run /status in Claude Code to check your account.')}`
+${n1.dim('Run /status in Zebras Code to check your account.')}`
             );
         if (
             (U1(Y, t91),
@@ -449362,7 +449357,7 @@ var QEB = A1(V1(), 1);
 var pqB = A1(cqB(), 1);
 class mO0 extends Error {
     constructor(A) {
-        super(`Claude Code is unable to fetch from ${A}`);
+        super(`Zebras Code is unable to fetch from ${A}`);
         this.name = 'DomainBlockedError';
     }
 }
@@ -450032,13 +450027,13 @@ function hW5(A) {
 function gW5(A) {
     switch (A) {
         case 'allow':
-            return "Claude Code won't ask before using allowed tools.";
+            return "Zebras Code won't ask before using allowed tools.";
         case 'deny':
-            return 'Claude Code will always reject requests to use denied tools.';
+            return 'Zebras Code will always reject requests to use denied tools.';
         case 'ask':
-            return 'Claude Code will always ask for confirmation before using these tools.';
+            return 'Zebras Code will always ask for confirmation before using these tools.';
         case 'workspace':
-            return 'Claude Code can read files in the workspace, and make edits when auto-accept edits is on.';
+            return 'Zebras Code can read files in the workspace, and make edits when auto-accept edits is on.';
     }
 }
 function IEB({ selectedTab: A }) {
@@ -450122,7 +450117,7 @@ function WEB({
             R3.createElement(
                 M,
                 null,
-                'Claude Code will no longer have access to files in this directory.'
+                'Zebras Code will no longer have access to files in this directory.'
             ),
             R3.createElement(
                 y,
@@ -451315,7 +451310,7 @@ function LEB({
                             M,
                             null,
                             n1.bold('Hooks'),
-                            ' are shell commands you can register to run during Claude Code processing.',
+                            ' are shell commands you can register to run during Zebras Code processing.',
                             ' ',
                             c2.createElement(
                                 Z6,
@@ -455902,7 +455897,7 @@ function LNB({
     let Y = jS.useRef(!1),
         [I, W] = jS.useState(!1),
         J = jS.useMemo(() => PJ5().slice(0, 6), []),
-        X = jS.useMemo(() => `✻ [Claude Code] ${jJ5(Q)} (${J}) ⧉`, [Q, J]),
+        X = jS.useMemo(() => `✻ [Zebras Code] ${jJ5(Q)} (${J}) ⧉`, [Q, J]),
         F =
             Rv1(B.options.mcpClients) &&
             z0().diffTool === 'auto' &&
@@ -458288,8 +458283,8 @@ function FX5(A) {
 }
 function VX5(A) {
     let B = A.tool.userFacingName(A.input);
-    if (A.tool === UO) return 'Claude Code needs your approval for the plan';
-    if (!B || B.trim() === '') return 'Claude Code needs your attention';
+    if (A.tool === UO) return 'Zebras Code needs your approval for the plan';
+    if (!B || B.trim() === '') return 'Zebras Code needs your attention';
     return `Claude needs your permission to use ${B}`;
 }
 function ALB({
@@ -464765,7 +464760,7 @@ function sMB() {
             n$.createElement(
                 M,
                 { color: 'suggestion' },
-                'You can now use your Claude subscription with Claude Code',
+                'You can now use your Claude subscription with Zebras Code',
                 n$.createElement(
                     M,
                     { color: 'text', dimColor: !0 },
@@ -465788,7 +465783,7 @@ var LV5 = [
         {
             id: 'paste-images-mac',
             content:
-                'Paste images into Claude Code using control+v (not cmd+v!)',
+                'Paste images into Zebras Code using control+v (not cmd+v!)',
             cooldownSessions: 10,
             isRelevant: async () => HB() === 'macos'
         },
@@ -466567,8 +466562,8 @@ function C21({
     u2.useEffect(() => {
         let SA = () => {
                 process.stdout.write(`
-Claude Code has been suspended. Run \`fg\` to bring Claude Code back.
-Note: ctrl + z now suspends Claude Code, ctrl + _ undoes input.
+Zebras Code has been suspended. Run \`fg\` to bring Zebras Code back.
+Note: ctrl + z now suspends Zebras Code, ctrl + _ undoes input.
 `);
             },
             sB = () => {
@@ -471043,7 +471038,7 @@ function qK5({ args: A, onDone: B }) {
             async function Y() {
                 if (G && NK5(G)) {
                     B(
-                        'Invalid model. Claude Pro users are not currently able to use Opus in Claude Code.'
+                        'Invalid model. Claude Pro users are not currently able to use Opus in Zebras Code.'
                     );
                     return;
                 }
@@ -471089,7 +471084,7 @@ var yRB = {
     userFacingName() {
         return 'model';
     },
-    description: 'Set the AI model for Claude Code',
+    description: 'Set the AI model for Zebras Code',
     isEnabled: () => !0,
     isHidden: !1,
     argumentHint: '[model]',
@@ -471286,7 +471281,7 @@ var jK5 = {
     xRB = jK5;
 var SK5 = {
         type: 'prompt',
-        description: "Set up Claude Code's status line UI",
+        description: "Set up Zebras Code's status line UI",
         aliases: [],
         isEnabled: () => !0,
         isHidden: !1,
@@ -472213,7 +472208,7 @@ function dd(A, B, Q) {
                 message: `Claude requested permissions to write to ${Z}, but you haven't granted it yet.`,
                 decisionReason: {
                     type: 'other',
-                    reason: 'Ask for permission to edit Claude Code settings files or slash commands'
+                    reason: 'Ask for permission to edit Zebras Code settings files or slash commands'
                 }
             };
     for (let I of G)
@@ -475150,7 +475145,7 @@ function dQQ({ onDone: A, commands: B }) {
                 N5.default.createElement(
                     M,
                     null,
-                    'Claude Code may read, write, or execute files contained in this directory. This can pose security risks, so only use',
+                    'Zebras Code may read, write, or execute files contained in this directory. This can pose security risks, so only use',
                     ' ',
                     L(),
                     ' from trusted sources.'
@@ -476357,7 +476352,7 @@ function Z9Q({ onAccept: A }) {
                 yJ.default.createElement(
                     M,
                     { bold: !0, color: 'error' },
-                    'WARNING: Claude Code running in Bypass Permissions mode'
+                    'WARNING: Zebras Code running in Bypass Permissions mode'
                 ),
                 yJ.default.createElement(
                     y,
@@ -476365,7 +476360,7 @@ function Z9Q({ onAccept: A }) {
                     yJ.default.createElement(
                         M,
                         null,
-                        'In Bypass Permissions mode, Claude Code will not ask for your approval before running potentially dangerous commands.',
+                        'In Bypass Permissions mode, Zebras Code will not ask for your approval before running potentially dangerous commands.',
                         yJ.default.createElement(p3, null),
                         'This mode should only be used in a sandboxed container/VM that has restricted internet access and can easily be restored if damaged.'
                     ),
@@ -478126,7 +478121,7 @@ async function D9Q() {
             )
                 console.log(
                     n1.green(
-                        `Claude Code is up to date (${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.VERSION})`
+                        `Zebras Code is up to date (${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.VERSION})`
                     )
                 );
             else if (W.wasUpdated)
@@ -478138,7 +478133,7 @@ async function D9Q() {
             else
                 console.log(
                     n1.green(
-                        `Claude Code is up to date (${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.VERSION})`
+                        `Zebras Code is up to date (${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.VERSION})`
                     )
                 );
             await I5(0);
@@ -478213,7 +478208,7 @@ async function D9Q() {
     )
         (console.log(
             n1.green(
-                `Claude Code is up to date (${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.VERSION})`
+                `Zebras Code is up to date (${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.VERSION})`
             )
         ),
             await I5(0));
@@ -478454,7 +478449,7 @@ function Ko5({ onDone: A, force: B, target: Q }) {
                 q4.default.createElement(
                     M,
                     { color: 'claude' },
-                    'Installing Claude Code native build ',
+                    'Installing Zebras Code native build ',
                     Z.version,
                     '...'
                 ),
@@ -478482,7 +478477,7 @@ function Ko5({ onDone: A, force: B, target: Q }) {
                         q4.default.createElement(
                             M,
                             { color: 'success', bold: !0 },
-                            'Claude Code successfully installed!'
+                            'Zebras Code successfully installed!'
                         )
                     ),
                     q4.default.createElement(
@@ -478582,7 +478577,7 @@ function Ko5({ onDone: A, force: B, target: Q }) {
 var U9Q = {
     type: 'local-jsx',
     name: 'install',
-    description: 'Install Claude Code native build',
+    description: 'Install Zebras Code native build',
     argumentHint: '[options]',
     async call(A, B, Q) {
         let Z = Q.includes('--force'),
@@ -478852,13 +478847,13 @@ function M9Q({ onSelect: A, onCancel: B, isEmbedded: Q = !1 }) {
                 k9.default.createElement(
                     M,
                     { bold: !0 },
-                    'Loading Claude Code sessions…'
+                    'Loading Zebras Code sessions…'
                 )
             ),
             k9.default.createElement(
                 M,
                 { dimColor: !0 },
-                K ? 'Retrying…' : 'Fetching your Claude Code sessions…'
+                K ? 'Retrying…' : 'Fetching your Zebras Code sessions…'
             )
         );
     if (F)
@@ -478868,7 +478863,7 @@ function M9Q({ onSelect: A, onCancel: B, isEmbedded: Q = !1 }) {
             k9.default.createElement(
                 M,
                 { bold: !0, color: 'error' },
-                'Error loading Claude Code sessions'
+                'Error loading Zebras Code sessions'
             ),
             Uo5(F),
             k9.default.createElement(
@@ -478889,7 +478884,7 @@ function M9Q({ onSelect: A, onCancel: B, isEmbedded: Q = !1 }) {
             k9.default.createElement(
                 M,
                 { bold: !0 },
-                'No Claude Code sessions found',
+                'No Zebras Code sessions found',
                 I && k9.default.createElement(M, null, ' for ', I)
             ),
             k9.default.createElement(
@@ -479025,7 +479020,7 @@ function Uo5(A) {
                 k9.default.createElement(
                     M,
                     { dimColor: !0 },
-                    'Sorry, Claude Code encountered an error'
+                    'Sorry, Zebras Code encountered an error'
                 )
             );
     }
@@ -479373,7 +479368,7 @@ async function mf(A, B, Q, Z, G) {
     if (!Y || parseInt(Y) < 18)
         (console.error(
             n1.bold.red(
-                'Error: Claude Code requires Node.js version 18 or higher.'
+                'Error: Zebras Code requires Node.js version 18 or higher.'
             )
         ),
             process.exit(1));
@@ -479609,7 +479604,7 @@ async function vo5() {
     let A = new RQQ();
     (A.name('claude')
         .description(
-            'Claude Code - starts an interactive session by default, use -p/--print for non-interactive output'
+            'Zebras Code - starts an interactive session by default, use -p/--print for non-interactive output'
         )
         .argument('[prompt]', 'Your prompt', String)
         .helpOption('-h, --help', 'Display help for command')
@@ -479775,7 +479770,7 @@ async function vo5() {
                 (Y1('tengu_code_prompt_ignored', {}),
                     console.warn(
                         n1.yellow(
-                            'Tip: You can launch Claude Code with just `claude`'
+                            'Tip: You can launch Zebras Code with just `claude`'
                         )
                     ),
                     (Z = void 0));
@@ -480076,7 +480071,7 @@ ${u0}`);
             if (v2() && !xV() && h1 !== void 0 && h1.includes('opus'))
                 console.error(
                     n1.yellow(
-                        'Claude Pro users are not currently able to use Opus in Claude Code. The current model is now Sonnet.'
+                        'Claude Pro users are not currently able to use Opus in Zebras Code. The current model is now Sonnet.'
                     )
                 );
             (Rg(D1), O7A(Ft() || null));
@@ -480319,7 +480314,7 @@ ${u0}`);
             }
         })
         .version(
-            `${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.VERSION} (Claude Code)`,
+            `${{ ISSUES_EXPLAINER: 'report the issue at https://github.com/anthropics/claude-code/issues', PACKAGE_URL: '@anthropic-ai/claude-code', README_URL: 'https://docs.claude.com/s/claude-code', VERSION: '1.0.120' }.VERSION} (Zebras Code)`,
             '-v, --version',
             'Output the version number'
         ),
@@ -480442,7 +480437,7 @@ ${u0}`);
         .helpOption('-h, --help', 'Display help for command');
     return (
         Q.command('serve')
-            .description('Start the Claude Code MCP server')
+            .description('Start the Zebras Code MCP server')
             .helpOption('-h, --help', 'Display help for command')
             .option('-d, --debug', 'Enable debug mode', () => !0)
             .option(
@@ -480794,7 +480789,7 @@ To remove this server, run: claude mcp remove "${Z}" -s ${G.scope}`),
                         'All project-scoped (.mcp.json) server approvals and rejections have been reset.'
                     ),
                     console.log(
-                        'You will be prompted for approval next time you start Claude Code.'
+                        'You will be prompted for approval next time you start Zebras Code.'
                     ),
                     process.exit(0));
             }),
@@ -480854,7 +480849,7 @@ To remove this server, run: claude mcp remove "${Z}" -s ${G.scope}`),
                     process.exit(0));
             }),
         A.command('doctor')
-            .description('Check the health of your Claude Code auto-updater')
+            .description('Check the health of your Zebras Code auto-updater')
             .helpOption('-h, --help', 'Display help for command')
             .action(async () => {
                 (Y1('tengu_doctor_command', {}),
@@ -480887,7 +480882,7 @@ To remove this server, run: claude mcp remove "${Z}" -s ${G.scope}`),
             .action(D9Q),
         A.command('install [target]')
             .description(
-                'Install Claude Code native build. Use [target] to specify version (stable, latest, or specific version)'
+                'Install Zebras Code native build. Use [target] to specify version (stable, latest, or specific version)'
             )
             .option('--force', 'Force installation even if already installed')
             .helpOption('-h, --help', 'Display help for command')
