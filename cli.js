@@ -432866,7 +432866,7 @@ ${X.newCustomInstructions}`
         let F = X.userDisplayMessage;
         (B.setStreamMode?.('requesting'),
             B.setResponseLength?.(() => 0),
-            B.setSpinnerMessage?.('Compacting conversation'));
+            B.setSpinnerMessage?.(`Compacting conversation (reached ${Y} tokens)`));
         let V = ub1(Z),
             K = fA({ content: V }),
             H = u01(
@@ -461722,6 +461722,7 @@ function oLB({ tokenUsage: A }) {
         G = vXB();
     if (!Q || G) return null;
     let Y = Gc();
+    let totalTokens = A;
     return sc.createElement(
         y,
         { flexDirection: 'row' },
@@ -461731,7 +461732,9 @@ function oLB({ tokenUsage: A }) {
                   { dimColor: !0 },
                   'Context left until auto-compact: ',
                   B,
-                  '%'
+                  '% (',
+                  Math.floor(totalTokens/1000).toLocaleString(),
+                  'K)'
               )
             : sc.createElement(
                   M,
