@@ -3457,8 +3457,8 @@ var JU1 = S(() => {
         }));
 });
 function cM(A) {
-    if (A.includes('[1m]')) return 1e6;
-    return 200000;
+    //if (A.includes('[1m]')) return 1e6;
+    return 131000;
 }
 var XU1 = 20000;
 import { cwd as Wt0 } from 'process';
@@ -293964,7 +293964,7 @@ function $g1(A) {
         let Z = A[Q];
         if (Z?.type === 'assistant') {
             let G = L7B(Z);
-            if (G) return Ug1(G) > 200000;
+            if (G) return Ug1(G) > 131000;
             return !1;
         }
     }
@@ -476391,7 +476391,7 @@ function YV8(A) {
 function WV8(A, B) {
     let Q = fN(A),
         Z = XwQ[Q];
-    if (Z === Rr1 && YV8(B) > 200000)
+    if (Z === Rr1 && YV8(B) > 131000)
         return {
             inputTokens: 6,
             outputTokens: 22.5,
