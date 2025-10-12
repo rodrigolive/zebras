@@ -461730,7 +461730,7 @@ function oLB({ tokenUsage: A }) {
             ? sc.createElement(
                   M,
                   { dimColor: !0 },
-                  'Context left until auto-compact: ',
+                  'Context left: ',
                   B,
                   '% (',
                   Math.floor(totalTokens/1000).toLocaleString(),
