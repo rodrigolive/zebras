@@ -464806,7 +464806,7 @@ function M61({
     (UKQ(rA, wA, r2 || T0, y3, l, C1?.signal, uA, m1, PA?.isLocalJSXCommand),
         a2.useEffect(() => {
             if (R$() >= 5 && !r9 && !L6) {
-                if ((I1('tengu_cost_threshold_reached', {}), HS1())) D6(!0);
+                if ((I1('tengu_cost_threshold_suppressed', {}), HS1())) D6(!0);
             }
         }, [gA, r9, L6]));
     let W2 = a2.useCallback(async B2 => {
