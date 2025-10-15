@@ -154442,7 +154442,9 @@ function MX0(A) {
 function zY2() {
     let A = () => {
         if (Al.size === 0) return;
-        (process.stdin.off('data', MX0), process.stdout.write('\x1B[?1004l'));
+        (process.stdin.off('data', MX0),
+         process.stdout.write('\x1B[?1004l'),
+         process.stdout.write('\x1B[?2004l'));
     };
     process.on('exit', A);
 }
@@ -497947,7 +497949,7 @@ function sC8() {
         : process.stdout.isTTY
           ? process.stdout
           : void 0
-    )?.write(`\x1B[?25h${y40}`);
+    )?.write(`\x1B[?25h\x1B[?2004l${y40}`);
 }
 var O8;
 var mMQ = S(async () => {
