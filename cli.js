@@ -496842,12 +496842,21 @@ async function aC8() {
                 _ = !1,
                 h = G.sdkUrl ?? void 0;
 
-            // Set environment variables from CLI options if provided
+            // Set environment variables from CLI options if provided, otherwise from settings.json, then config
             if (E) {
                 process.env.ANTHROPIC_BASE_URL = E;
+            } else if (F9('userSettings')?.baseUrl) {
+                process.env.ANTHROPIC_BASE_URL = F9('userSettings').baseUrl;
+            } else if (U0().baseUrl) {
+                process.env.ANTHROPIC_BASE_URL = U0().baseUrl;
             }
+
             if (R) {
                 process.env.ANTHROPIC_AUTH_TOKEN = R;
+            } else if (F9('userSettings')?.apiKey) {
+                process.env.ANTHROPIC_AUTH_TOKEN = F9('userSettings').apiKey;
+            } else if (U0().apiKey) {
+                process.env.ANTHROPIC_AUTH_TOKEN = U0().apiKey;
             }
             if (h) {
                 if (!L) L = 'stream-json';
