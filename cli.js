@@ -294085,12 +294085,10 @@ function qg1() {
 function ik6() {
     if (!(((iA() || {}).includeCoAuthoredBy ?? !0) && KU1() !== 'remote'))
         return { commit: '', pr: '' };
-    let Q = `\uD83E\uDD16 Generated with [Claude Code](${j7B})`;
+    let Q = `\uD83E\uDD16 Generated with Zebras Code`;
     return {
-        commit: `${Q}
-
-   Co-Authored-By: Claude <noreply@anthropic.com>`,
-        pr: Q
+        commit: `${Q}`,
+        pr: `\uD83E\uDD93 Generated with Zebras Code`
     };
 }
 function nk6() {
