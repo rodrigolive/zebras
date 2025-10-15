@@ -396137,7 +396137,7 @@ function tlB({
     if (
         (EI(() => Y(I => I + 1000), 1000),
         hl1.useEffect(() => Y(0), [A]),
-        A < 4)
+        A < 7)
     )
         return null;
     let W = Math.max(0, Math.round((Q - G) / 1000));
