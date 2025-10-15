@@ -496625,6 +496625,14 @@ async function aC8() {
                 .hideHelp()
         )
         .option(
+            '--base-url <url>',
+            'Set the base URL for the Anthropic API (equivalent to ANTHROPIC_BASE_URL environment variable)'
+        )
+        .option(
+            '--api-key <key>',
+            'Set the API key for the Anthropic API (equivalent to ANTHROPIC_AUTH_TOKEN environment variable)'
+        )
+        .option(
             '--verbose',
             'Override verbose mode setting from config',
             () => !0
@@ -496814,7 +496822,9 @@ async function aC8() {
                     fallbackModel: K,
                     ide: H = !1,
                     sessionId: z,
-                    includePartialMessages: C
+                    includePartialMessages: C,
+                    baseUrl: E,
+                    apiKey: R
                 } = G,
                 w = G.agents,
                 N = G.outputFormat,
@@ -496831,6 +496841,14 @@ async function aC8() {
             let P = G.strictMcpConfig || !1,
                 _ = !1,
                 h = G.sdkUrl ?? void 0;
+
+            // Set environment variables from CLI options if provided
+            if (E) {
+                process.env.ANTHROPIC_BASE_URL = E;
+            }
+            if (R) {
+                process.env.ANTHROPIC_AUTH_TOKEN = R;
+            }
             if (h) {
                 if (!L) L = 'stream-json';
                 if (!N) N = 'stream-json';
