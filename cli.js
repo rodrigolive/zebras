@@ -461427,7 +461427,17 @@ function FX8({
                 (z('prompt'), G1(!1));
             if (Q1 && D === '' && (OB.backspace || OB.delete)) G1(!1);
             if (uH.check(q2, OB)) {
-                let vQ = BKQ(Q);
+                let vQ = BKQ(Q),
+                    bypassRequested =
+                        Q.mode === 'plan' && !Q.isBypassPermissionsModeAvailable;
+                if (bypassRequested) {
+                    let settings = iA() || {},
+                        bypassDisabled =
+                            BT('tengu_disable_bypass_permissions_mode') ||
+                            settings.permissions?.disableBypassPermissionsMode ===
+                                'disable';
+                    vQ = bypassDisabled ? 'default' : 'bypassPermissions';
+                }
                 if ((I1('tengu_mode_cycle', { to: vQ }), vQ === 'plan')) {
                     let b1 = U0();
                     SA({ ...b1, lastPlanModeUse: Date.now() });
@@ -461437,6 +461447,8 @@ function FX8({
                     mode: vQ,
                     destination: 'session'
                 });
+                if (vQ === 'bypassPermissions')
+                    J0 = { ...J0, isBypassPermissionsModeAvailable: !0 };
                 if ((Z(J0), Q1)) G1(!1);
                 return;
             }
