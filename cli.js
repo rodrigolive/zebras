@@ -154441,6 +154441,12 @@ function MX0(A) {
 }
 function zY2() {
     let A = () => {
+        // Output resume session message
+        let sessionId = M2();
+        if (sessionId) {
+            process.stdout.write(`\nresume session with: --resume ${sessionId}\n`);
+        }
+        // Only do terminal cleanup if React components are mounted
         if (Al.size === 0) return;
         (process.stdin.off('data', MX0),
          process.stdout.write('\x1B[?1004l'),
