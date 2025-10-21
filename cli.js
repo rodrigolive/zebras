@@ -464885,204 +464885,6 @@ var gzQ = S(async () => {
     await W1([c1(), c9(), S2(), R3(), VA()]);
     rY = A1(K1(), 1);
 });
-import { randomUUID as uzQ } from 'crypto';
-function mzQ(A, B) {
-    let Q = A.filter(T => T.type === 'user'),
-        [Z, G] = _J.useState('closed'),
-        [Y, W] = _J.useState(null),
-        I = gu1('tengu_feedback_survey_config', sX8),
-        J = _J.useRef(uzQ()),
-        X = _J.useRef(Date.now()),
-        F = _J.useRef(Q.length),
-        V = _J.useRef(null),
-        D = _J.useMemo(() => {
-            return U0()?.feedbackSurveyState;
-        }, []),
-        K = _J.useMemo(() => {
-            return (
-                A.filter(P => P.type === 'assistant').slice(-1)[0]?.message
-                    ?.id || 'unknown'
-            );
-        }, [A]),
-        H = _J.useCallback(T => {
-            W(T);
-            let P = U0();
-            SA({ ...P, feedbackSurveyState: { lastShownTime: T } });
-        }, []),
-        z = _J.useCallback(() => {
-            if (Z !== 'closed') return;
-            (G('open'),
-                H(Date.now()),
-                (V.current = Q.length),
-                (J.current = uzQ()),
-                I1('tengu_feedback_survey_event', {
-                    event_type: 'appeared',
-                    appearance_id: J.current,
-                    last_assistant_message_id: K
-                }));
-        }, [Z, K, Q.length, H]),
-        C = _J.useCallback(() => {
-            (G('thanks'), setTimeout(() => G('closed'), I.hideThanksAfterMs));
-        }, [I.hideThanksAfterMs]),
-        w = l3(),
-        N = _J.useMemo(() => {
-            if (!I.onForModels || I.onForModels.length === 0) return !1;
-            if (I.onForModels.includes('*')) return !0;
-            return I.onForModels.includes(w);
-        }, [I.onForModels, w]),
-        L =
-            Z === 'closed' &&
-            !B &&
-            N &&
-            (process.env.CLAUDE_FORCE_DISPLAY_SURVEY ||
-                (() => {
-                    if (D?.lastShownTime) {
-                        if (
-                            Date.now() - D.lastShownTime <
-                            I.minTimeBetweenGlobalFeedbackMs
-                        )
-                            return !1;
-                    }
-                    if (Y) {
-                        if (Date.now() - Y < I.minTimeBetweenFeedbackMs)
-                            return !1;
-                        if (
-                            V.current &&
-                            Q.length < V.current + I.minUserTurnsBetweenFeedback
-                        )
-                            return !1;
-                    } else {
-                        if (Date.now() - X.current < I.minTimeBeforeFeedbackMs)
-                            return !1;
-                        if (Q.length < F.current + I.minUserTurnsBeforeFeedback)
-                            return !1;
-                    }
-                    let T = I.probability ?? 1;
-                    if (Math.random() > T) return !1;
-                    return !0;
-                })());
-    _J.useEffect(() => {
-        if (L) z();
-    }, [L, z]);
-    let O = _J.useCallback(
-        T => {
-            (H(Date.now()),
-                C(),
-                I1('tengu_feedback_survey_event', {
-                    event_type: 'responded',
-                    appearance_id: J.current,
-                    response: T,
-                    last_assistant_message_id: K
-                }));
-        },
-        [K, C, H]
-    );
-    return { state: Z, handleSelect: O };
-}
-var _J, sX8;
-var dzQ = S(async () => {
-    await W1([VA(), S2(), iQ()]);
-    ((_J = A1(K1(), 1)),
-        (sX8 = {
-            minTimeBeforeFeedbackMs: 600000,
-            minTimeBetweenFeedbackMs: 1800000,
-            minTimeBetweenGlobalFeedbackMs: 3600000,
-            minUserTurnsBeforeFeedback: 5,
-            minUserTurnsBetweenFeedback: 15,
-            hideThanksAfterMs: 3000,
-            onForModels: [],
-            probability: 1
-        }));
-});
-function czQ({ onSelect: A, inputValue: B, setInputValue: Q }) {
-    let Z = nX.useRef(B);
-    return (
-        nX.useEffect(() => {
-            if (B !== Z.current) {
-                let G = B.slice(-1);
-                if (Fl0(G)) (Q(B.slice(0, -1)), A(oX8[G]));
-            }
-        }, [B, A, Q]),
-        nX.default.createElement(
-            j,
-            { flexDirection: 'column', marginTop: 1 },
-            nX.default.createElement(
-                j,
-                null,
-                nX.default.createElement($, null, r1.cyan('● ')),
-                nX.default.createElement(
-                    $,
-                    { bold: !0 },
-                    'How is Claude doing this session? (optional)'
-                )
-            ),
-            nX.default.createElement(
-                j,
-                { marginLeft: 2 },
-                nX.default.createElement(
-                    j,
-                    { width: 10 },
-                    nX.default.createElement($, null, r1.cyan('1'), ': Bad')
-                ),
-                nX.default.createElement(
-                    j,
-                    { width: 10 },
-                    nX.default.createElement($, null, r1.cyan('2'), ': Fine')
-                ),
-                nX.default.createElement(
-                    j,
-                    { width: 10 },
-                    nX.default.createElement($, null, r1.cyan('3'), ': Good')
-                ),
-                nX.default.createElement(
-                    j,
-                    null,
-                    nX.default.createElement($, null, r1.cyan('0'), ': Dismiss')
-                )
-            )
-        )
-    );
-}
-var nX,
-    rX8,
-    oX8,
-    Fl0 = A => rX8.includes(A);
-var lzQ = S(async () => {
-    G9();
-    await c1();
-    ((nX = A1(K1(), 1)),
-        (rX8 = ['0', '1', '2', '3']),
-        (oX8 = { 0: 'dismissed', 1: 'bad', 2: 'fine', 3: 'good' }));
-});
-function pzQ({ state: A, handleSelect: B, inputValue: Q, setInputValue: Z }) {
-    if (A === 'closed') return null;
-    if (A === 'thanks')
-        return iH1.default.createElement(
-            j,
-            { marginTop: 1, flexDirection: 'column' },
-            iH1.default.createElement(
-                $,
-                { color: 'success' },
-                '✓ Thanks for helping make Claude better!'
-            ),
-            iH1.default.createElement(
-                $,
-                { dimColor: !0 },
-                'Use /feedback to leave more detailed comments or /bug to file a bug.'
-            )
-        );
-    if (Q && !Fl0(Q)) return null;
-    return iH1.default.createElement(czQ, {
-        onSelect: B,
-        inputValue: Q,
-        setInputValue: Z
-    });
-}
-var iH1;
-var izQ = S(async () => {
-    await W1([c1(), lzQ()]);
-    iH1 = A1(K1(), 1);
-});
 function azQ() {
     let { addNotification: A } = BZ();
     nzQ.useEffect(() => {
@@ -466308,8 +466110,7 @@ function g61({
                 qA());
         }, [qA]),
         $A = GHQ(R8),
-        WA = (!jA || jA.showSpinner === !0) && A4.length === 0 && b0,
-        NA = mzQ(gA, b0);
+        WA = (!jA || jA.showSpinner === !0) && A4.length === 0 && b0;
     (SzQ({
         autoConnectIdeFlag: X,
         ideToInstallExtension: F1,
@@ -467069,12 +466870,6 @@ Note: ctrl + z now suspends Claude Code, ctrl + _ undoes input.
                 u9.createElement(
                     u9.Fragment,
                     null,
-                    u9.createElement(pzQ, {
-                        state: NA.state,
-                        handleSelect: NA.handleSelect,
-                        inputValue: R8,
-                        setInputValue: s2
-                    }),
                     u9.createElement(dKQ, {
                         debug: B,
                         ideSelection: n1,
@@ -467253,8 +467048,6 @@ var Er1 = S(async () => {
         cV0(),
         gzQ(),
         ei(),
-        dzQ(),
-        izQ(),
         sV1(),
         szQ(),
         BCQ(),
