@@ -395768,7 +395768,9 @@ function T20(A) {
 function LPA() {
     let A = () => {
         if (Cu.size === 0) return;
-        (process.stdin.off('data', T20), process.stdout.write('\x1B[?1004l'));
+        (process.stdin.off('data', T20),
+         process.stdout.write('\x1B[?1004l'),
+         process.stdout.write('\x1B[?2004l'));
     };
     process.on('exit', A);
 }
@@ -480785,7 +480787,7 @@ function bo5() {
         : process.stdout.isTTY
           ? process.stdout
           : void 0
-    )?.write(`\x1B[?25h${FA0}`);
+    )?.write(`\x1B[?25h\x1B[?2004l${FA0}`);
 }
 ko5();
 export { Oo5 as showSetupScreens, mf as setup, Mo5 as completeOnboarding };
