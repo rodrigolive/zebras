@@ -395767,6 +395767,12 @@ function T20(A) {
 }
 function LPA() {
     let A = () => {
+        // Output resume session message
+        let sessionId = U2();
+        if (sessionId) {
+            process.stdout.write(`\nresume session with: \x1B[1m--resume ${sessionId}\x1B[22m\n`);
+        }
+        // Only do terminal cleanup if React components are mounted
         if (Cu.size === 0) return;
         (process.stdin.off('data', T20),
          process.stdout.write('\x1B[?1004l'),
