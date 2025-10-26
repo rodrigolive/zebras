@@ -410792,8 +410792,9 @@ function E9B() {
 }
 function iC0(A) {
     if (BQ(process.env.CLAUDE_CODE_DISABLE_TERMINAL_TITLE)) return;
-    if (process.platform === 'win32') process.title = A ? `✳ ${A}` : A;
-    else process.stdout.write(`\x1B]0;${A ? `✳ ${A}` : ''}\x07`);
+    const folderName = rh.basename(process.cwd());
+    if (process.platform === 'win32') process.title = A ? `✳ ${folderName}•${A}` : `✳ ${folderName}`;
+    else process.stdout.write(`\x1B]0;${A ? `✳ ${folderName}•${A}` : `✳ ${folderName}`}\x07`);
 }
 async function N9B(A) {
     if (A.startsWith('<local-command-stdout>')) return;
