@@ -465396,110 +465396,6 @@ function ZOB() {
     );
 }
 var DW = A1(V1(), 1);
-import { randomUUID as GOB } from 'crypto';
-var UV5 = {
-    minTimeBeforeFeedbackMs: 600000,
-    minTimeBetweenFeedbackMs: 1800000,
-    minTimeBetweenGlobalFeedbackMs: 3600000,
-    minUserTurnsBeforeFeedback: 5,
-    minUserTurnsBetweenFeedback: 15,
-    hideThanksAfterMs: 3000,
-    onForModels: [],
-    probability: 1
-};
-function YOB(A, B) {
-    let Q = A.filter(R => R.type === 'user'),
-        [Z, G] = DW.useState('closed'),
-        [Y, I] = DW.useState(null),
-        W = Ff1('tengu_feedback_survey_config', UV5),
-        J = DW.useRef(GOB()),
-        X = DW.useRef(Date.now()),
-        F = DW.useRef(Q.length),
-        V = DW.useRef(null),
-        K = DW.useMemo(() => {
-            return z0()?.feedbackSurveyState;
-        }, []),
-        z = DW.useMemo(() => {
-            return (
-                A.filter(P => P.type === 'assistant').slice(-1)[0]?.message
-                    ?.id || 'unknown'
-            );
-        }, [A]),
-        H = DW.useCallback(R => {
-            I(R);
-            let P = z0();
-            RA({ ...P, feedbackSurveyState: { lastShownTime: R } });
-        }, []),
-        D = DW.useCallback(() => {
-            if (Z !== 'closed') return;
-            (G('open'),
-                H(Date.now()),
-                (V.current = Q.length),
-                (J.current = GOB()),
-                Y1('tengu_feedback_survey_event', {
-                    event_type: 'appeared',
-                    appearance_id: J.current,
-                    last_assistant_message_id: z
-                }));
-        }, [Z, z, Q.length, H]),
-        C = DW.useCallback(() => {
-            (G('thanks'), setTimeout(() => G('closed'), W.hideThanksAfterMs));
-        }, [W.hideThanksAfterMs]),
-        w = uG(),
-        E = DW.useMemo(() => {
-            if (!W.onForModels || W.onForModels.length === 0) return !1;
-            if (W.onForModels.includes('*')) return !0;
-            return W.onForModels.includes(w);
-        }, [W.onForModels, w]),
-        L =
-            Z === 'closed' &&
-            !B &&
-            E &&
-            (process.env.CLAUDE_FORCE_DISPLAY_SURVEY ||
-                (() => {
-                    if (K?.lastShownTime) {
-                        if (
-                            Date.now() - K.lastShownTime <
-                            W.minTimeBetweenGlobalFeedbackMs
-                        )
-                            return !1;
-                    }
-                    if (Y) {
-                        if (Date.now() - Y < W.minTimeBetweenFeedbackMs)
-                            return !1;
-                        if (
-                            V.current &&
-                            Q.length < V.current + W.minUserTurnsBetweenFeedback
-                        )
-                            return !1;
-                    } else {
-                        if (Date.now() - X.current < W.minTimeBeforeFeedbackMs)
-                            return !1;
-                        if (Q.length < F.current + W.minUserTurnsBeforeFeedback)
-                            return !1;
-                    }
-                    let R = W.probability ?? 1;
-                    if (Math.random() > R) return !1;
-                    return !0;
-                })());
-    DW.useEffect(() => {
-        if (L) D();
-    }, [L, D]);
-    let O = DW.useCallback(
-        R => {
-            (H(Date.now()),
-                C(),
-                Y1('tengu_feedback_survey_event', {
-                    event_type: 'responded',
-                    appearance_id: J.current,
-                    response: R,
-                    last_assistant_message_id: z
-                }));
-        },
-        [z, C, H]
-    );
-    return { state: Z, handleSelect: O };
-}
 var $J1 = A1(V1(), 1);
 var TJ = A1(V1(), 1),
     $V5 = ['0', '1', '2', '3'],
@@ -465553,30 +465449,6 @@ function IOB({ onSelect: A, inputValue: B, setInputValue: Q }) {
             )
         )
     );
-}
-function WOB({ state: A, handleSelect: B, inputValue: Q, setInputValue: Z }) {
-    if (A === 'closed') return null;
-    if (A === 'thanks')
-        return $J1.default.createElement(
-            y,
-            { marginTop: 1, flexDirection: 'column' },
-            $J1.default.createElement(
-                M,
-                { color: 'success' },
-                '✓ Thanks for helping make Claude better!'
-            ),
-            $J1.default.createElement(
-                M,
-                { dimColor: !0 },
-                'Use /feedback to leave more detailed comments or /bug to file a bug.'
-            )
-        );
-    if (Q && !vR0(Q)) return null;
-    return $J1.default.createElement(IOB, {
-        onSelect: B,
-        inputValue: Q,
-        setInputValue: Z
-    });
 }
 function JOB() {
     return z0().tipsHistory || {};
@@ -466129,8 +466001,7 @@ function C21({
             },
             [CA, TB]
         ),
-        S2 = (!JA || JA.showSpinner === !0) && yA.length === 0 && Y0,
-        q1 = YOB(xA, Y0);
+        S2 = (!JA || JA.showSpinner === !0) && yA.length === 0 && Y0;
     (QOB({
         autoConnectIdeFlag: X,
         ideToInstallExtension: O0,
@@ -466758,12 +466629,6 @@ Note: ctrl + z now suspends Zebras Code, ctrl + u undoes input.
                 H9.createElement(
                     H9.Fragment,
                     null,
-                    H9.createElement(WOB, {
-                        state: q1.state,
-                        handleSelect: q1.handleSelect,
-                        inputValue: i4,
-                        setInputValue: E4
-                    }),
                     H9.createElement(_MB, {
                         debug: B,
                         ideSelection: I1,
