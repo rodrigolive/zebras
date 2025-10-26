@@ -460774,9 +460774,7 @@ function bLB(A) {
         case 'acceptEdits':
             return 'plan';
         case 'plan':
-            return A.isBypassPermissionsModeAvailable
-                ? 'bypassPermissions'
-                : 'default';
+            return 'default';
         case 'bypassPermissions':
             return 'default';
     }
@@ -463639,7 +463637,17 @@ function gF5({
                 (C('prompt'), H1(!1));
             if (Y0 && z === '' && (N0.backspace || N0.delete)) H1(!1);
             if (sJ.check(K0, N0)) {
-                let FA = bLB(Q);
+                let FA = bLB(Q),
+                    bypassRequested =
+                        Q.mode === 'plan' && !Q.isBypassPermissionsModeAvailable;
+                if (bypassRequested) {
+                    let settings = z0() || {},
+                        bypassDisabled =
+                            Y1('tengu_disable_bypass_permissions_mode') ||
+                            settings.permissions?.disableBypassPermissionsMode ===
+                                'disable';
+                    FA = bypassDisabled ? 'default' : 'bypassPermissions';
+                }
                 if ((Y1('tengu_mode_cycle', { to: FA }), FA === 'plan')) {
                     let o2 = z0();
                     RA({ ...o2, lastPlanModeUse: Date.now() });
@@ -463649,6 +463657,8 @@ function gF5({
                     mode: FA,
                     destination: 'session'
                 });
+                if (FA === 'bypassPermissions')
+                    L2 = { ...L2, isBypassPermissionsModeAvailable: !0 };
                 if ((Z(L2), Y0)) H1(!1);
                 return;
             }
