@@ -222194,10 +222194,10 @@ function yhA() {
 function qN8() {
     if (!(((N0() || {}).includeCoAuthoredBy ?? !0) && lo() !== 'remote'))
         return { commit: '', pr: '' };
-    let Q = `\uD83E\uDD16 Generated with Zebras Code`;
+    let Q = `\uD83E\uDD93 Generated with Zebras Code`;
     return {
-        commit: `${Q}`,
-        pr: `\uD83E\uDD93 Generated with Zebras Code`
+      commit: `${Q}`,
+      pr: `\uD83E\uDD93 Generated with Zebras Code`
     };
 }
 function NN8() {
