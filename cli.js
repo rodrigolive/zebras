@@ -315461,7 +315461,7 @@ function cKQ() {
         // Output resume session message
         let B = e0();
         if (B) {
-            process.stdout.write(`\nresume session with: --resume ${B}\n`);
+            process.stdout.write(`\nresume session with: --resume=${B}\n`);
         }
         // Only do terminal cleanup if React components are mounted
         if (sn.size === 0) return;
